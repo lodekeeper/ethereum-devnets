@@ -4,6 +4,8 @@ validator_keys_sync_files:
   - src: "{{ validator_keys_local_dir }}/teku-secrets/"
     dest: "{{ lodestar_validator_datadir }}/pq-secrets/"
 validator_bls_sync_files: []
+# Past genesis and checkpointz is serving: a Lodestar beacon with an empty DB checkpoint syncs instead of replaying from genesis
+ethereum_node_cl_checkpoint_sync_enabled: true
 lodestar_validator_container_command_extra_args:
   - --paramsFile=/network-config/config.yaml
   - --graffiti={{ inventory_hostname }}
